@@ -40,6 +40,52 @@ body {
 .app-header {
   text-align: center;
   margin-bottom: 18px;
+  position: relative;
+}
+
+.lang-switch {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.lang-btn {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.lang-btn:hover {
+  border-color: var(--teal);
+  color: var(--teal-deep);
+}
+.lang-btn.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.lang-btn:focus-visible {
+  outline: 2px solid var(--teal-deep);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .lang-switch {
+    position: static;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
 }
 
 .app-header h1 {

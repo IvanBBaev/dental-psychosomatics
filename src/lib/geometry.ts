@@ -1,4 +1,4 @@
-import { posData, type Jaw, type Side, type ToothType } from '../data/teeth'
+import { typeByPos, type Jaw, type Side, type ToothType } from '../data/types'
 
 export interface Tooth {
   fdi: number
@@ -102,7 +102,7 @@ export function buildTeeth(): Tooth[] {
     pos,
     jaw,
     side,
-    type: posData[pos].type,
+    type: typeByPos[pos],
   })
 
   const upper = [

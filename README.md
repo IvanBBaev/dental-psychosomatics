@@ -1,40 +1,55 @@
-# Зъбен картон · психосоматика на зъбите
+# Dental Chart · Psychosomatics of Teeth
 
-Интерактивна визуализация на двете челюсти като зъбен картон. Всеки зъб е кликаем
-и показва психосоматичното си значение (на кой аспект от живота, мислите и чувствата
-ни отговаря), плюс секции за състоянията на зъбите/венците и за захапката.
+An interactive visualization of both jaws as a realistic dental chart (occlusal
+odontogram). Every tooth is clickable and reveals its **psychosomatic meaning** —
+which aspect of life, thoughts and feelings it corresponds to — plus sections on
+teeth/gum conditions and on jaw & bite symbolism.
 
-## Стек
-React 19 + TypeScript + Vite.
+**Live:** https://leasstatt.github.io/dental-psychosomatics/
 
-## Стартиране
-Изисква Node 18+ (глобалният `node` е v12 — ползвай nvm):
+## Stack
+React 19 + TypeScript + Vite. No UI/runtime dependencies beyond React.
+
+## Languages
+Fully localized: **Bulgarian, English, German, French, Italian, Spanish.** The
+language is switchable in the header and persisted in `localStorage`.
+
+## Getting started
+Requires Node 18+ (the pinned version lives in `.nvmrc`):
 
 ```bash
-nvm use            # чете .nvmrc → 22.22.2
+nvm use            # → 22.x
 npm install
 npm run dev        # http://localhost:5173
 ```
 
-Други команди:
+Other commands:
 
 ```bash
-npm run build      # tsc --noEmit + production build в dist/
-npm run preview    # сервира dist/ на http://localhost:4173
+npm run build      # tsc --noEmit + production build into dist/
+npm run preview    # serve dist/ on http://localhost:4173
 ```
 
-## Структура
-- `src/data/teeth.ts` — цялото психосоматично съдържание (32 зъба × 4 квадранта,
-  контексти за челюст/страна/квадрант, състояния, захапка).
-- `src/lib/geometry.ts` — позициониране по двете дъги (FDI номерация), форми на зъбите.
-- `src/components/ToothChart.tsx` — SVG картата (кликаеми зъби, Ин/Ян фон, венци).
-- `src/components/DetailPanel.tsx` — панел със значението при избор.
-- `src/components/InfoSections.tsx` — състояния на зъбите/венците и захапка.
+## Deployment
+Pushing to `main` triggers a GitHub Actions workflow
+(`.github/workflows/deploy.yml`) that builds the app and publishes `dist/` to
+GitHub Pages. The Vite `base` is set to `/dental-psychosomatics/` for production.
 
-## Конвенция
-Изгледът е от **гледната точка на пациента**: лявата страна на схемата = вашата
-лява страна (Ин ☾ — женско/минало), дясната = вашата дясна (Ян ☉ — мъжко/бъдеще).
-Горна челюст = дух, долна = тяло.
+## Structure
+- `src/data/types.ts` — language-independent structure (tooth types, the `Strings`
+  shape).
+- `src/i18n/` — one resource file per language (`bg`, `en`, `de`, `fr`, `it`, `es`)
+  plus the `LanguageProvider` / `useI18n` context.
+- `src/lib/geometry.ts` — occlusal layout: two horseshoe arches, anatomical chewing
+  surfaces, the filled gum/palate, FDI numbering.
+- `src/components/ToothChart.tsx` — the SVG chart (clickable teeth, gum, labels).
+- `src/components/DetailPanel.tsx` — the meaning panel for the selected tooth.
+- `src/components/InfoSections.tsx` — teeth/gum conditions and bite symbolism.
 
-> Съдържанието е езотерична/психосоматична интерпретация по подаден текст — не е
-> медицинска диагноза или съвет.
+## Convention
+Shown from the **patient's own perspective**: the left side of the chart is your
+left side (Yin ☾ — feminine / past), the right is your right (Yang ☉ — masculine /
+future). Upper jaw = spirit, lower jaw = body.
+
+> The content is an esoteric/psychosomatic interpretation of a provided text —
+> not a medical diagnosis or advice.
