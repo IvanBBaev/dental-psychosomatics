@@ -1,0 +1,423 @@
+:root {
+  --bg: #f6f1e7;
+  --ink: #2c2a25;
+  --muted: #6f6857;
+  --line: #e0d7c4;
+  --card: #fffdf8;
+  --rose: #c25b78;
+  --rose-soft: rgba(194, 91, 120, 0.08);
+  --blue: #3f6ea8;
+  --blue-soft: rgba(63, 110, 168, 0.08);
+  --teal: #2f9e86;
+  --teal-deep: #1f6f5f;
+  --gum: #e7a6b3;
+  --shadow: 0 10px 30px rgba(60, 50, 30, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: 0.02em;
+  color: var(--teal-deep);
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.chart-wrap {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Chart (SVG) ---------- */
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.tint-left {
+  fill: var(--rose-soft);
+}
+.tint-right {
+  fill: var(--blue-soft);
+}
+
+.axis {
+  stroke: #cdbfa4;
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+  opacity: 0.55;
+}
+.axis.bite {
+  stroke: #b9a98c;
+  stroke-dasharray: 2 7;
+  opacity: 0.7;
+}
+
+.gum {
+  fill: url(#gumGrad);
+  stroke: #b15c6e;
+  stroke-width: 1;
+  stroke-opacity: 0.5;
+}
+
+.rugae {
+  fill: none;
+  stroke: #c47b8a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.ax-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.ax-label.rose {
+  fill: #a8324f;
+}
+.ax-label.blue {
+  fill: #345f8f;
+}
+
+.jaw-label {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.tooth-g {
+  cursor: pointer;
+  outline: none;
+}
+
+/* Enlarged transparent touch/click target per tooth */
+.hit {
+  fill: transparent;
+  pointer-events: all;
+}
+
+.tooth {
+  fill: url(#toothFill);
+  stroke: #c7bca0;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  transition: fill 0.12s ease, stroke 0.12s ease;
+}
+
+/* Subtle occlusal grooves on premolars / molars */
+.anat {
+  fill: none;
+  stroke: #c4ab85;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.tooth-g:hover .tooth {
+  stroke: var(--teal);
+  stroke-width: 2;
+  fill: #f1fbf8;
+}
+
+.tooth-g:focus-visible .tooth {
+  stroke: var(--teal-deep);
+  stroke-width: 3;
+  fill: #eafaf5;
+  paint-order: stroke;
+  filter: drop-shadow(0 0 3px var(--teal-deep));
+}
+
+.tooth-g.sel .tooth {
+  fill: url(#toothSel);
+  stroke: var(--teal-deep);
+  stroke-width: 2.4;
+}
+
+.fdi-label {
+  font-size: 11px;
+  fill: #5a5446;
+  pointer-events: none;
+}
+.fdi-label.sel {
+  fill: var(--teal-deep);
+  font-weight: 700;
+}
+
+/* ---------- Panel ---------- */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 16px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.fdi-badge {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--teal-deep);
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.badge.left {
+  background: var(--rose-soft);
+  color: #9c2d49;
+  border-color: rgba(194, 91, 120, 0.35);
+}
+.badge.right {
+  background: var(--blue-soft);
+  color: #345f8f;
+  border-color: rgba(63, 110, 168, 0.35);
+}
+.badge.jaw {
+  background: #f1ece0;
+  color: #595241;
+}
+
+.block {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.block:first-of-type {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.block h3 {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.block p {
+  margin: 0;
+}
+.block .muted {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-top: 6px;
+}
+
+.block.highlight {
+  background: #f1fbf8;
+  border: 1px solid rgba(47, 158, 134, 0.3);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 0;
+}
+.block.highlight h3 {
+  color: var(--teal-deep);
+}
+.block.highlight p {
+  font-size: 1.05rem;
+}
+
+.block.med {
+  background: var(--blue-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+  border-top: none;
+}
+.block.note {
+  background: #fbf3e3;
+  border-radius: 12px;
+  padding: 12px 14px;
+  border-top: none;
+}
+
+/* ---------- Intro panel ---------- */
+.panel-intro p {
+  color: var(--muted);
+}
+.key h3 {
+  margin: 16px 0 6px;
+  font-size: 0.95rem;
+  color: var(--teal-deep);
+}
+.key ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.key li {
+  margin-bottom: 6px;
+}
+.key .quad li {
+  color: var(--muted);
+}
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 2px;
+}
+.dot.rose {
+  background: var(--rose);
+}
+.dot.blue {
+  background: var(--blue);
+}
+
+/* ---------- Info sections ---------- */
+.info {
+  margin-top: 34px;
+  display: grid;
+  gap: 20px;
+}
+
+.info-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+}
+.info-card h2 {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  color: var(--teal-deep);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px 22px;
+  margin: 0;
+}
+.def {
+  border-left: 3px solid var(--teal);
+  padding-left: 12px;
+}
+.def dt {
+  font-weight: 700;
+}
+.def dd {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+.quote-card blockquote {
+  margin: 0;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink);
+  border-left: 4px solid var(--gum);
+  padding-left: 16px;
+}
+
+.disclaimer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 8px 0 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    position: static;
+  }
+}
+
+/* On small screens keep the chart legible: allow horizontal scroll instead of
+   shrinking the 32 teeth below a usable touch-target size. Pinch-zoom also works. */
+@media (max-width: 600px) {
+  .chart-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chart {
+    min-width: 480px;
+  }
+}
