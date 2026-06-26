@@ -5,7 +5,7 @@ odontogram). Every tooth is clickable and reveals its **psychosomatic meaning** 
 which aspect of life, thoughts and feelings it corresponds to — plus sections on
 teeth/gum conditions and on jaw & bite symbolism.
 
-**Live:** https://leasstatt.github.io/dental-psychosomatics/
+**Live:** https://ivanbbaev.github.io/dental-psychosomatics/
 
 ## Stack
 React 19 + TypeScript + Vite. No UI/runtime dependencies beyond React.
