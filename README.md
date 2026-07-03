@@ -1,7 +1,7 @@
 # Dental Chart · Psychosomatics of Teeth
 
 <!-- badges:start -->
-| [![CI](https://img.shields.io/github/actions/workflow/status/IvanBBaev/dental-psychosomatics/deploy.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/IvanBBaev/dental-psychosomatics/actions/workflows/deploy.yml) | [![last commit](https://img.shields.io/github/last-commit/IvanBBaev/dental-psychosomatics?style=flat-square&logo=git&logoColor=white&label=last%20commit)](https://github.com/IvanBBaev/dental-psychosomatics/commits/main) | [![built with TypeScript](https://img.shields.io/badge/built%20with-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org) |
+| [![CI](https://img.shields.io/github/actions/workflow/status/IvanBBaev/dental-psychosomatics/deploy.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/IvanBBaev/dental-psychosomatics/actions/workflows/deploy.yml) | [![last commit](https://img.shields.io/github/last-commit/IvanBBaev/dental-psychosomatics?style=flat-square&logo=git&logoColor=white&label=last-commit)](https://github.com/IvanBBaev/dental-psychosomatics/commits/main) | [![built with TypeScript](https://img.shields.io/badge/built%20with-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org) |
 | :--: | :--: | :--: |
 <!-- badges:end -->
 
