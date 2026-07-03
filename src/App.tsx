@@ -47,6 +47,17 @@ export default function App() {
       </main>
 
       <InfoSections />
+
+      <footer className="app-footer">
+        <a
+          className="support-link"
+          href="https://ko-fi.com/ivanbbaev"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ☕ Support
+        </a>
+      </footer>
     </div>
   )
 }
